@@ -1,0 +1,31 @@
+# render.yaml - Deploy the backend to Render.com
+# Place this in the root of your repo
+
+services:
+  - type: web
+    name: prottoymesh-backend
+    runtime: node
+    region: singapore  # Closest to Bangladesh
+    plan: free
+    rootDir: Backend
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: DB_URI
+        sync: false  # Set this manually in Render dashboard
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 1d
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ADMIN_SEED_EMAIL
+        value: admin@prottoymesh.bd
+      - key: ADMIN_SEED_PASSWORD
+        sync: false
+      - key: ADMIN_SEED_NAME
+        value: System Admin
+      - key: FRONTEND_URL
+        sync: false  # Set to your Vercel URL after deploying frontend

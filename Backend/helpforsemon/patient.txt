@@ -1,0 +1,246 @@
+PATIENT API ENDPOINTS DOCUMENTATION
+Base URL: http://localhost:8080/api/patient
+
+----------------------------------------
+1. AUTHENTICATION & PROFILE
+----------------------------------------
+
+GET /dashboard
+- Backend expects: Auth token in header
+- Backend sends: Patient info, upcoming/past appointments, medicine requests, bed history
+
+Response Example:
+{
+  "patient": {
+    "id": "userId",
+    "name": "John Doe",
+    "email": "john@example.com"
+  },
+  "upcomingAppointments": [
+    {
+      "_id": "appointmentId1",
+      "doctorId": "doctorId123",
+      "scheduledTime": "2025-07-10T14:30:00.000Z",
+      "status": "scheduled",
+      "notes": "Follow-up for blood test"
+    }
+  ],
+  "pastAppointments": [
+    {
+      "_id": "appointmentId2",
+      "doctorId": "doctorId456",
+      "scheduledTime": "2025-06-20T10:00:00.000Z",
+      "status": "completed",
+      "notes": "Initial consultation"
+    }
+  ],
+  "medicineRequests": [],
+  "bedHistory": [
+    {
+      "bedNumber": "B-101",
+      "status": "discharged",
+      "admitted": "2025-06-15T08:00:00.000Z",
+      "discharged": "2025-06-20T10:30:00.000Z",
+      "notes": "Post-operative care"
+    }
+  ]
+}
+
+GET /profile
+- Backend expects: Auth token in header
+- Backend sends: Patient profile (excluding password)
+
+Response Example:
+{
+  "success": true,
+  "patient": {
+    "_id": "userId",
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "john@example.com",
+    "age": 22,
+    "gender": "Male",
+    "patientType": "Student"
+  }
+}
+
+PUT /profile
+- Backend expects: Auth token in header, JSON body with fields to update
+
+Request Example:
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "age": 23,
+  "patientType": "Staff"
+}
+Response Example:
+{
+  "success": true,
+  "patient": {
+    "_id": "userId",
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "john@example.com",
+    "age": 23,
+    "gender": "Male",
+    "patientType": "Staff"
+  }
+}
+
+----------------------------------------
+2. APPOINTMENTS
+----------------------------------------
+
+POST /appoinment
+- Backend expects: Auth token in header, JSON body with doctorId, scheduledTime, notes
+
+Request Example:
+{
+  "doctorId": "doctorId123",
+  "scheduledTime": "2025-07-10T14:30:00",
+  "notes": "Follow-up for blood test"
+}
+Response Example:
+{
+  "success": true,
+  "message": "Appointment booked successfully",
+  "appointment": {
+    "_id": "appointmentId",
+    "doctorId": "doctorId123",
+    "patientId": "userId",
+    "scheduledTime": "2025-07-10T14:30:00.000Z",
+    "status": "scheduled",
+    "notes": "Follow-up for blood test"
+  }
+}
+
+GET /appoinment
+- Backend expects: Auth token in header
+- Backend sends: All appointments for the patient
+
+Response Example:
+{
+  "success": true,
+  "appointments": [
+    {
+      "_id": "appointmentId1",
+      "doctorId": "doctorId123",
+      "scheduledTime": "2025-07-10T14:30:00.000Z",
+      "status": "scheduled",
+      "notes": "Follow-up for blood test"
+    },
+    {
+      "_id": "appointmentId2",
+      "doctorId": "doctorId456",
+      "scheduledTime": "2025-06-20T10:00:00.000Z",
+      "status": "completed",
+      "notes": "Initial consultation"
+    }
+  ]
+}
+
+PUT /appoinment/:appointmentId
+- Backend expects: Auth token in header, JSON body with fields to update (status, notes, scheduledTime)
+
+Request Example:
+{
+  "status": "cancelled",
+  "notes": "Rescheduled due to illness",
+  "scheduledTime": "2025-07-12T10:00:00"
+}
+Response Example:
+{
+  "success": true,
+  "message": "Appointment updated successfully",
+  "appointment": {
+    "_id": "appointmentId",
+    "doctorId": "doctorId123",
+    "patientId": "userId",
+    "scheduledTime": "2025-07-12T10:00:00.000Z",
+    "status": "cancelled",
+    "notes": "Rescheduled due to illness"
+  }
+}
+
+GET /appoinment/:appointmentId
+- Backend expects: Auth token in header
+- Backend sends: Appointment details
+
+Response Example:
+{
+  "success": true,
+  "appointment": {
+    "_id": "appointmentId",
+    "doctorId": "doctorId123",
+    "patientId": "userId",
+    "scheduledTime": "2025-07-10T14:30:00.000Z",
+    "status": "scheduled",
+    "notes": "Follow-up for blood test",
+    "prescription": {
+      "medicines": [
+        {
+          "name": "Paracetamol",
+          "dosage": "500mg",
+          "frequency": "2x daily",
+          "duration": "5 days"
+        }
+      ],
+      "instructions": "Take after meals"
+    }
+  }
+}
+
+----------------------------------------
+3. BEDS
+----------------------------------------
+
+GET /beds
+- Backend expects: Auth token in header
+- Backend sends: All beds (bedNumber, status, _id)
+
+Response Example:
+{
+  "success": true,
+  "beds": [
+    { "_id": "bedId1", "bedNumber": "B-101", "status": "available" },
+    { "_id": "bedId2", "bedNumber": "B-102", "status": "occupied" },
+    { "_id": "bedId3", "bedNumber": "B-103", "status": "requested" }
+  ]
+}
+
+POST /beds
+- Backend expects: Auth token in header, JSON body with bedId, notes
+
+Request Example:
+{
+  "bedId": "bedId1",
+  "notes": "Need for overnight observation"
+}
+Response Example:
+{
+  "success": true,
+  "message": "Bed request submitted",
+  "bed": {
+    "_id": "bedId1",
+    "bedNumber": "B-101",
+    "status": "requested"
+  }
+}
+}
+
+----------------------------------------
+SUMMARY TABLE
+----------------------------------------
+
+| Endpoint                        | Method | Request Example Data                | Response Example Data (Key Fields)         |
+|----------------------------------|--------|-------------------------------------|--------------------------------------------|
+| /dashboard                      | GET    | (none)                             | patient, appointments, bedHistory          |
+| /profile                        | GET    | (none)                             | patient                                    |
+| /profile                        | PUT    | { "firstName": "...", ... }        | patient                                    |
+| /appoinment                     | POST   | { "doctorId": "...", ... }         | appointment                                |
+| /appoinment                     | GET    | (none)                             | appointments                               |
+| /appoinment/:appointmentId      | PUT    | { "status": "...", ... }           | appointment                                |
+| /appoinment/:appointmentId      | GET    | (none)                             | appointment                                |
+| /beds                           | GET    | (none)                             | beds                                       |
+| /beds                           | POST   | { "bedId": "...", "notes": "..." } | bed                                        |

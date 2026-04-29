@@ -1,0 +1,177 @@
+DOCTOR API ENDPOINTS DOCUMENTATION
+Base URL: http://localhost:8080/api/doctor
+
+----------------------------------------
+1. AUTHENTICATION & PROFILE
+----------------------------------------
+
+GET /profile
+- Backend expects: Auth token in header
+- Backend sends: Doctor profile (excluding password)
+
+Response Example:
+{
+  "success": true,
+  "doctor": {
+    "_id": "doctorId",
+    "firstName": "Jane",
+    "lastName": "Smith",
+    "email": "jane@example.com",
+    "gender": "Female",
+    "speciality": "Cardiology",
+    "qualification": "MBBS, MD",
+    "photo": "https://cdn-icons-png.flaticon.com/512/387/387561.png"
+  }
+}
+
+PUT /profile
+- Backend expects: Auth token in header, JSON body with fields to update
+
+Request Example:
+{
+  "firstName": "Jane",
+  "lastName": "Smith",
+  "speciality": "Neurology"
+}
+Response Example:
+{
+  "success": true,
+  "doctor": {
+    "_id": "doctorId",
+    "firstName": "Jane",
+    "lastName": "Smith",
+    "email": "jane@example.com",
+    "gender": "Female",
+    "speciality": "Neurology",
+    "qualification": "MBBS, MD",
+    "photo": "https://cdn-icons-png.flaticon.com/512/387/387561.png"
+  }
+}
+
+----------------------------------------
+2. APPOINTMENTS
+----------------------------------------
+
+GET /appointments
+- Backend expects: Auth token in header
+- Backend sends: All appointments for the doctor
+
+Response Example:
+{
+  "success": true,
+  "appointments": [
+    {
+      "_id": "appointmentId1",
+      "patientId": {
+        "_id": "patientId1",
+        "firstName": "John",
+        "lastName": "Doe",
+        "email": "john@example.com",
+        "age": 22,
+        "gender": "Male"
+      },
+      "scheduledTime": "2025-07-10T14:30:00.000Z",
+      "status": "scheduled",
+      "notes": "Follow-up"
+    }
+  ]
+}
+
+GET /appointments/pending
+- Backend expects: Auth token in header
+- Backend sends: Only scheduled (pending) appointments
+
+Response Example:
+{
+  "success": true,
+  "appointments": [
+    {
+      "_id": "appointmentId2",
+      "patientId": {
+        "_id": "patientId2",
+        "firstName": "Alice",
+        "lastName": "Brown",
+        "email": "alice@example.com",
+        "age": 30,
+        "gender": "Female"
+      },
+      "scheduledTime": "2025-07-12T09:00:00.000Z",
+      "status": "scheduled",
+      "notes": "Headache"
+    }
+  ]
+}
+
+GET /appointments/:appointmentId
+- Backend expects: Auth token in header
+- Backend sends: Appointment details
+
+Response Example:
+{
+  "success": true,
+  "appointment": {
+    "_id": "appointmentId1",
+    "patientId": {
+      "_id": "patientId1",
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john@example.com",
+      "age": 22,
+      "gender": "Male"
+    },
+    "scheduledTime": "2025-07-10T14:30:00.000Z",
+    "status": "scheduled",
+    "notes": "Follow-up",
+    "prescription": {
+      "medicines": [
+        {
+          "name": "Paracetamol",
+          "dosage": "500mg",
+          "frequency": "2x daily",
+          "duration": "5 days"
+        }
+      ],
+      "instructions": "Take after meals"
+    }
+  }
+}
+
+PUT /appointments/:appointmentId/prescribe
+- Backend expects: Auth token in header, JSON body with medicines and instructions
+
+Request Example:
+{
+  "medicines": [
+    { "name": "Paracetamol", "dosage": "500mg", "frequency": "2x daily", "duration": "5 days" }
+  ],
+  "instructions": "Take after meals"
+}
+Response Example:
+{
+  "success": true,
+  "message": "Prescription added and appointment completed",
+  "appointment": {
+    "_id": "appointmentId1",
+    "status": "completed",
+    "prescription": {
+      "medicines": [
+        { "name": "Paracetamol", "dosage": "500mg", "frequency": "2x daily", "duration": "5 days" }
+      ],
+      "instructions": "Take after meals"
+    }
+  }
+}
+
+----------------------------------------
+SUMMARY TABLE
+----------------------------------------
+
+| Endpoint                                  | Method | Request Example Data                | Response Example Data (Key Fields)         |
+|--------------------------------------------|--------|-------------------------------------|--------------------------------------------|
+| /profile                                  | GET    | (none)                             | doctor                                     |
+| /profile                                  | PUT    | { "firstName": "...", ... }        | doctor                                     |
+| /appointments                             | GET    | (none)                             | appointments                               |
+| /appointments/pending                     | GET    | (none)                             | appointments                               |
+| /appointments/:appointmentId               | GET    | (none)                             | appointment                                |
+| /appointments/:appointmentId/prescribe     | PUT    | { "medicines": [...], ... }        | appointment                                |
+

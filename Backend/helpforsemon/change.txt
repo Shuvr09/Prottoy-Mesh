@@ -1,0 +1,128 @@
+patient.routes.js :
+
+//changes appoinment to appointment
+router.get("/doctors", authPatient, getAvailableDoctors);
+router.post("/appointment", authPatient, bookAppointment);
+router.get("/appointment", authPatient, getAppointments);
+router.put("/appointment/:appointmentId", authPatient, updateAppointment);
+router.get("/appointment/:appointmentId", authPatient, getAppointmentById);
+------------------------------------------------------------------------------
+
+patient.controller.js :
+
+comment out the following line in updateAppointment:
+// Optional: Validate appointment ID format (recommended for security)
+    // if (!mongoose.Types.ObjectId.isValid(appointmentId)) {
+    //   return res.status(400).json({ message: "Invalid appointment ID" });
+    // }
+
+                    ...................
+
+added first name and last name in dashboard function:
+res.status(200).json({
+      patient: {
+        id: user._id,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        email: user.email,
+      },
+
+                    .....................
+
+dashboard changes --> added populate to fetch doctors name 
+const appointments = await Appointment.find({ patientId })
+      .populate("doctorId", "firstName lastName email speciality")
+      .sort({ scheduledTime: -1 });
+--------------------------------------------------------------------------------
+
+// Update the requestBed function to set currentPatient instead of requests array
+export const requestBed = async (req, res, next) => {
+  try {
+    const { bedId, notes } = req.body;
+    const patientId = req.user._id;
+
+    // Find the bed
+    const bed = await Bed.findById(bedId);
+    if (!bed) {
+      return res.status(404).json({ message: "Bed not found" });
+    }
+
+    // Check if bed is available
+    if (bed.status !== "available") {
+      return res.status(400).json({ message: "Bed is not available" });
+    }
+
+    // Set currentPatient for the request (this matches what getBedRequests expects)
+    bed.currentPatient = {
+      patientId,
+      assignedAt: new Date(),
+      notes,
+    };
+    bed.status = "requested";
+    
+    await bed.save();
+
+    res.status(201).json({
+      success: true,
+      message: "Bed request submitted",
+      bed,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+// Update getBedRequests to populate with correct fields
+export const getBedRequests = async (req, res, next) => {
+  try {
+    // Find beds with requested status and populate patient info
+    const requestedBeds = await Bed.find({ status: "requested" }).populate(
+      "currentPatient.patientId",
+      "firstName lastName email" // Changed from "name email" to "firstName lastName email"
+    );
+
+    res.status(200).json({ success: true, requestedBeds });
+  } catch (err) {
+    next(err);
+  }
+};
+
+// Update viewBeds to also populate patient info
+export const viewBeds = async (req, res, next) => {
+  try {
+    const beds = await Bed.find()
+      .populate("currentPatient.patientId", "firstName lastName email")
+      .populate("previousPatients.patientId", "firstName lastName email");
+    
+    res.status(200).json({
+      success: true,
+      beds,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+// Update getOrders to populate with correct fields
+export const getOrders = async (req, res, next) => {
+  try {
+    const { status } = req.query;
+    let query = {};
+    if (status) {
+      const statuses = status.split(",").map((s) => s.trim());
+      query.status = { $in: statuses };
+    }
+
+    const orders = await Order.find(query)
+      .populate("patientId", "firstName lastName email") // Changed from "name email"
+      .populate("doctorId", "firstName lastName")
+      .sort({ orderDate: -1 });
+
+    res.status(200).json({
+      success: true,
+      orders,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
