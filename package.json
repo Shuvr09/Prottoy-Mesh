@@ -28,7 +28,7 @@
     "html5-qrcode": "^2.3.8",
     "lucide-react": "^0.513.0",
     "mongodb": "^6.21.0",
-    "next": "15.3.3",
+    "next": "15.3.8",
     "react": "^19.0.0",
     "react-countup": "^6.5.3",
     "react-day-picker": "^9.7.0",
