@@ -5,13 +5,13 @@ import { JWT_SECRET } from '../config/env.js'
 export const authDoctor = async (req, res, next) => {
     try {
         // Get token from cookies
-        // Get token from cookies or headers
+        // Get token from cookies or Authorization header
         let token = req.cookies.jwt;
         
         if (!token && req.headers.authorization) {
-             if (req.headers.authorization.startsWith('jwt ') || req.headers.authorization.startsWith('Bearer ')) {
+            if (req.headers.authorization.startsWith('jwt ') || req.headers.authorization.startsWith('Bearer ')) {
                 token = req.headers.authorization.split(' ')[1];
-             }
+            }
         }
 
         if (!token) {

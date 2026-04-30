@@ -50,14 +50,21 @@ import {
 const getJWTFromCookies = () => {
   if (typeof document === "undefined") return null;
 
+  let token = null;
   const cookies = document.cookie.split(";");
   for (let cookie of cookies) {
     const [name, value] = cookie.trim().split("=");
     if (["jwt", "token", "authToken"].includes(name)) {
-      return value;
+      token = value;
+      break;
     }
   }
-  return null;
+
+  if (!token && typeof localStorage !== "undefined") {
+    token = localStorage.getItem("token");
+  }
+
+  return token;
 };
 
 const logout = () => {

@@ -42,14 +42,19 @@ export default function AppointmentForm() {
 
   // Helper function to get JWT token from cookies
   const getJWTFromCookies = () => {
+    let token = null;
     const cookies = document.cookie.split(";");
     for (let cookie of cookies) {
       const [name, value] = cookie.trim().split("=");
       if (name === "jwt" || name === "token" || name === "authToken") {
-        return value;
+        token = value;
+        break;
       }
     }
-    return null;
+    if (!token && typeof localStorage !== "undefined") {
+      token = localStorage.getItem("token");
+    }
+    return token;
   };
 
   // Helper function to create headers with JWT token
