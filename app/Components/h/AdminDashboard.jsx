@@ -903,11 +903,24 @@ function AdminDashboard() {
       <header className="bg-white shadow-sm border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            <div className="flex items-center">
-              <Activity className="h-8 w-8 text-bd-green mr-3" />
-              <h1 className="text-xl font-bold text-gray-900">
-                SwasthyaSeba BD — Admin Dashboard
-              </h1>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-bd-green flex items-center justify-center">
+                <svg
+                  className="w-6 h-6 text-white"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M12 2L12 22M2 12L22 12" strokeLinecap="round" />
+                  <circle cx="12" cy="12" r="9" />
+                </svg>
+              </div>
+              <div className="flex flex-col">
+                <h1 className="text-xl font-bold text-gray-900 leading-tight">
+                  Prottoy Mesh — Admin Dashboard
+                </h1>
+              </div>
             </div>
             <div className="flex items-center space-x-4">
               <div className="text-sm text-gray-600">

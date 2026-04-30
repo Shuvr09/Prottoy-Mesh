@@ -152,6 +152,10 @@ const Dashboard = () => {
       );
 
       if (!response.ok) {
+        if (response.status === 401) {
+          handleLogout();
+          return;
+        }
         throw new Error(
           `Failed to fetch dashboard data: ${response.status} ${response.statusText}`
         );

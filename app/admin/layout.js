@@ -9,7 +9,8 @@ const poppins = Poppins({
 });
 
 export const metadata = {
-  title: "Admin Dashboard — SwasthyaSeba BD",
+  title: "Admin Dashboard — Prottoy Mesh",
+  description: "Administrative control panel for the healthcare platform.",
 };
 
 export default function RootLayout({ children }) {
