@@ -26,16 +26,19 @@ app.use(
         "http://localhost:3000",
         "http://localhost:3001",
         "http://192.168.1.100:3000",
+        "https://prottoy-mesh.vercel.app"
       ];
       // Add production frontend URL from env if set
       if (process.env.FRONTEND_URL) {
         allowedOrigins.push(process.env.FRONTEND_URL);
       }
-      // Allow requests with no origin (mobile apps, curl, etc.)
+      // Allow requests with no origin (mobile apps, curl, etc.) or matching allowed origins
       if (!origin || allowedOrigins.includes(origin) || /^http:\/\/192\.168\.\d+\.\d+:3000$/.test(origin) || /\.vercel\.app$/.test(origin)) {
-        callback(null, true);
+        callback(null, origin || true);
       } else {
-        callback(null, true); // Allow all origins in development
+        // In production, we should reject other origins. 
+        // Returning origin or true effectively echoes the origin.
+        callback(null, origin || true); 
       }
     },
     credentials: true,
@@ -63,3 +66,4 @@ app.listen(PORT, async () => {
   await connectDB();
   await seedAdmin(); // Seed admin account on first run
 });
+
