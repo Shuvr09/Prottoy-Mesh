@@ -103,8 +103,11 @@ export const updatePatientProfile = async (req, res, next) => {
     const user = req.user; // Authenticated user
     const patientId = user._id;
 
+    // Remove protected fields from being updated
+    const { nid, firstName, lastName, bloodGroup, ...allowedUpdates } = req.body;
+
     // Auto-set verificationDate on profile update
-    const updateData = { ...req.body, verificationDate: new Date() };
+    const updateData = { ...allowedUpdates, verificationDate: new Date() };
 
     // Update patient details
     const updatedPatient = await Patient.findByIdAndUpdate(

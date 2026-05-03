@@ -218,9 +218,9 @@ export default function PharmacistDashboard() {
                     </div>
                     
                     <div className="bg-orange-50 rounded-xl p-4 border border-orange-100">
-                      <span className="text-xs font-semibold text-orange-800 uppercase tracking-wider block">Known Allergies</span>
+                      <span className="text-xs font-semibold text-orange-800 uppercase tracking-wider block">Major Diseases</span>
                       <span className="font-medium text-orange-900 mt-1 block">
-                        {searchResult.allergies?.length > 0 ? searchResult.allergies.join(", ") : "None reported"}
+                        {searchResult.diseases?.length > 0 ? searchResult.diseases.join(", ") : "None reported"}
                       </span>
                     </div>
                   </div>

@@ -55,7 +55,9 @@ function Footer() {
           </p>
         </aside>
         <nav className="md:place-self-center md:justify-self-end">
-          <div className="flex gap-3 items-center">
+          <div className="flex flex-col md:flex-row gap-2 md:gap-3 items-center md:items-end">
+            <span className="text-white text-sm font-medium">Developed by Suvra Chandra Das</span>
+            <span className="hidden md:inline text-emerald-200">|</span>
             <span className="text-emerald-200 text-xs">🇧🇩 Made in Bangladesh</span>
           </div>
         </nav>

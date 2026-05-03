@@ -103,6 +103,11 @@ const Dashboard = () => {
     notes: "",
   });
   const [showSettingsModal, setShowSettingsModal] = useState(false);
+  const [showProfileEditModal, setShowProfileEditModal] = useState(false);
+  const [profileEditForm, setProfileEditForm] = useState({
+    criticalMeds: "",
+    emergencyPhone: "",
+  });
 
   const handleLogout = () => {
     localStorage.removeItem("userToken");
@@ -310,6 +315,35 @@ const Dashboard = () => {
     } catch (error) {
       console.error("Error submitting bed request:", error);
       alert(`Error submitting bed request: ${error.message}`);
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const handleUpdateProfile = async () => {
+    try {
+      setActionLoading(true);
+      const response = await fetch(`${API_URL}/api/patient/profile`, {
+        method: "PUT",
+        headers: createAuthHeaders(),
+        credentials: "include",
+        body: JSON.stringify({
+          criticalMeds: profileEditForm.criticalMeds.split(',').map(s => s.trim()).filter(Boolean),
+          emergencyPhone: profileEditForm.emergencyPhone
+        }),
+      });
+
+      const data = await response.json();
+      if (response.ok && data.success) {
+        await fetchDashboardData();
+        setShowProfileEditModal(false);
+        alert("Profile updated successfully!");
+      } else {
+        throw new Error(data.message || "Failed to update profile");
+      }
+    } catch (error) {
+      console.error("Error updating profile:", error);
+      alert(`Error updating profile: ${error.message}`);
     } finally {
       setActionLoading(false);
     }
@@ -545,19 +579,36 @@ const Dashboard = () => {
                   <div className="text-center">
                     <h3 className="text-lg font-bold text-bd-green mb-1">আপনার স্বাস্থ্য QR কোড</h3>
                     <p className="text-xs text-gray-400 mb-3">Your Health QR Code</p>
-                    <div className="inline-block bg-white p-3 rounded-xl border-2 border-emerald-100">
+                    <div id="qr-code-svg-container" className="inline-block bg-white p-3 rounded-xl border-2 border-emerald-100">
                       <QRCode value={patient.qrData} size={160} fgColor="#006A4E" level="H" />
                     </div>
                     <button onClick={() => {
+                      const svgHtml = document.getElementById('qr-code-svg-container').innerHTML;
                       const w = window.open('', '', 'width=400,height=600');
-                      w.document.write(`<html><head><title>QR Health Card</title><style>body{font-family:sans-serif;text-align:center;padding:40px}.card{border:2px solid #006A4E;border-radius:16px;padding:30px;max-width:320px;margin:auto}h2{color:#006A4E;margin:0 0 4px}.sub{color:#888;font-size:12px;margin-bottom:20px}.footer{color:#F42A41;font-size:10px;margin-top:16px;font-weight:bold}</style></head><body><div class="card"><h2>প্রত্যয় মেশ</h2><p class="sub">Prottoy Mesh Health QR Card</p><p style="font-size:14px;font-weight:bold;margin-top:12px">${patient.firstName} ${patient.lastName}</p><p class="footer">Scan to view medical information</p></div></body></html>`);
-                      w.document.close(); w.focus(); w.print(); w.close();
+                      w.document.write(`<html><head><title>QR Health Card</title><style>body{font-family:sans-serif;text-align:center;padding:40px}.card{border:2px solid #006A4E;border-radius:16px;padding:30px;max-width:320px;margin:auto}h2{color:#006A4E;margin:0 0 4px}.sub{color:#888;font-size:12px;margin-bottom:20px}.qr-wrapper{margin: 20px auto; display: flex; justify-content: center;}.qr-wrapper svg{width: 160px; height: 160px;}.footer{color:#F42A41;font-size:10px;margin-top:16px;font-weight:bold}</style></head><body><div class="card"><h2>প্রত্যয় মেশ</h2><p class="sub">Prottoy Mesh Health QR Card</p><div class="qr-wrapper">${svgHtml}</div><p style="font-size:14px;font-weight:bold;margin-top:12px">${patient.firstName} ${patient.lastName}</p><p class="footer">Scan to view medical information</p></div></body></html>`);
+                      w.document.close(); 
+                      w.focus(); 
+                      setTimeout(() => {
+                        w.print(); 
+                        w.close();
+                      }, 250);
                     }} className="mt-3 px-5 py-2 bg-bd-green text-white rounded-xl font-medium text-sm hover:bg-bd-green-dark transition-colors">
                       🖨️ Print QR Card
                     </button>
                   </div>
                   <div className="flex-1 space-y-3">
-                    <h4 className="font-semibold text-gray-800">Health Profile</h4>
+                    <div className="flex justify-between items-center">
+                      <h4 className="font-semibold text-gray-800">Health Profile</h4>
+                      <button onClick={() => {
+                        setProfileEditForm({
+                          criticalMeds: patient.criticalMeds?.join(', ') || '',
+                          emergencyPhone: patient.emergencyPhone || ''
+                        });
+                        setShowProfileEditModal(true);
+                      }} className="text-xs text-bd-green flex items-center gap-1 hover:underline">
+                        <Edit className="w-3 h-3" /> Edit
+                      </button>
+                    </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div className="bg-emerald-50 p-3 rounded-xl"><p className="text-xs text-gray-400">NID</p><p className="font-bold text-gray-800 text-sm">{patient.nid || 'N/A'}</p></div>
                       <div className="bg-red-50 p-3 rounded-xl"><p className="text-xs text-gray-400">Blood Group</p><p className="font-bold text-bd-red text-lg">{patient.bloodGroup || 'N/A'}</p></div>
@@ -1229,6 +1280,73 @@ const Dashboard = () => {
                   {actionLoading ? "Submitting..." : "Submit Request"}
                 </button>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Settings Modal */}
+      <SettingsModal
+        isOpen={showSettingsModal}
+        onClose={() => setShowSettingsModal(false)}
+        onNavigate={handleNavigate}
+      />
+
+      {/* Edit Profile Modal */}
+      {showProfileEditModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
+          <div className="bg-white rounded-xl shadow-xl w-full max-w-md overflow-hidden">
+            <div className="p-4 border-b border-gray-100 flex justify-between items-center bg-gray-50">
+              <h3 className="font-bold text-gray-900 flex items-center gap-2">
+                <Edit className="w-5 h-5 text-bd-green" /> Edit Profile
+              </h3>
+              <button
+                onClick={() => setShowProfileEditModal(false)}
+                className="text-gray-400 hover:text-gray-600"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="p-6 space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Critical Medications (Comma separated)
+                </label>
+                <input
+                  type="text"
+                  value={profileEditForm.criticalMeds}
+                  onChange={(e) => setProfileEditForm({ ...profileEditForm, criticalMeds: e.target.value })}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                  placeholder="e.g. Aspirin, Insulin"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Emergency Phone Number
+                </label>
+                <input
+                  type="tel"
+                  value={profileEditForm.emergencyPhone}
+                  onChange={(e) => setProfileEditForm({ ...profileEditForm, emergencyPhone: e.target.value })}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                  placeholder="Emergency Contact Number"
+                />
+              </div>
+            </div>
+            <div className="p-4 border-t border-gray-100 bg-gray-50 flex justify-end gap-3">
+              <button
+                onClick={() => setShowProfileEditModal(false)}
+                className="px-4 py-2 text-gray-600 font-medium hover:bg-gray-200 rounded-lg transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleUpdateProfile}
+                disabled={actionLoading}
+                className="px-4 py-2 bg-bd-green text-white font-medium rounded-lg hover:bg-bd-green-dark transition-colors disabled:opacity-50"
+              >
+                {actionLoading ? "Saving..." : "Save Changes"}
+              </button>
             </div>
           </div>
         </div>
