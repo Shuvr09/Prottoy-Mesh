@@ -4,6 +4,18 @@ import { useRouter } from "next/navigation";
 import QRScanner from "@/app/Components/QR/QRScanner";
 import { LogOut, QrCode, User, Pill, Stethoscope, Search, Loader2, Phone, History } from "lucide-react";
 
+const createAuthHeaders = () => {
+  let token = null;
+  if (typeof document !== "undefined") {
+    const tokenMatch = document.cookie.split("; ").find((row) => row.startsWith("jwt="));
+    token = tokenMatch ? tokenMatch.split("=")[1] : localStorage.getItem("token");
+  }
+  return {
+    "Content-Type": "application/json",
+    ...(token ? { Authorization: `jwt ${token}` } : {}),
+  };
+};
+
 export default function PharmacistDashboard() {
   const router = useRouter();
   const [profile, setProfile] = useState(null);
@@ -19,6 +31,7 @@ export default function PharmacistDashboard() {
     const fetchData = async () => {
       try {
         const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"}/api/pharmacist/dashboard`, {
+          headers: createAuthHeaders(),
           credentials: "include",
         });
         const data = await res.json();
@@ -53,10 +66,7 @@ export default function PharmacistDashboard() {
     setSearchResult(null);
     try {
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"}/api/pharmacist/patient/search?nid=${nidSearchTerm.trim()}`, {
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `jwt ${document.cookie.split('; ').find(row => row.startsWith('jwt='))?.split('=')[1]}`
-        },
+        headers: createAuthHeaders(),
       });
       const data = await res.json();
       if (data.success) {
