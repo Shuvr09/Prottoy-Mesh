@@ -12,6 +12,8 @@ import openAiRoutes from "./src/routes/openai.routes.js";
 import publicRoutes from "./src/routes/public.routes.js";
 import paymentRoutes from "./src/routes/payment.routes.js";
 import pharmacistRoutes from "./src/routes/pharmacist.routes.js";
+import alertRoutes from "./src/routes/alert.routes.js";
+import notificationRoutes from "./src/routes/notification.routes.js";
 import { seedAdmin } from "./src/controllers/auth.admin.controller.js";
 
 // Initialize express app
@@ -57,6 +59,8 @@ app.use("/api/admin", adminRoutes);
 app.use("/api/payment", paymentRoutes);
 app.use("/api/public", publicRoutes);
 app.use("/api/pharmacist", pharmacistRoutes);
+app.use("/api/alert", alertRoutes);
+app.use("/api/notifications", notificationRoutes);
 
 // Error handler
 app.use(errorhandler);

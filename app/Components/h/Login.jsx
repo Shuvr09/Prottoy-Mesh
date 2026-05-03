@@ -29,7 +29,7 @@ export default function UnifiedLogin() {
     setLoading(true);
 
     try {
-      const payload = selectedRole === "patient" ? { nid: email, password } : { email, password };
+      const payload = selectedRole === "patient" ? { identifier: email, password } : { email, password };
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"}${currentRole.endpoint}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -101,12 +101,12 @@ export default function UnifiedLogin() {
 
           <div className="space-y-2">
             <Label htmlFor="email" className="text-gray-700">
-              {selectedRole === "patient" ? "NID" : "Email"}
+              {selectedRole === "patient" ? "NID or Email" : "Email"}
             </Label>
             <Input
               id="email"
               type={selectedRole === "patient" ? "text" : "email"}
-              placeholder={selectedRole === "patient" ? "Enter your NID" : "Enter your email"}
+              placeholder={selectedRole === "patient" ? "Enter your NID or email" : "Enter your email"}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required

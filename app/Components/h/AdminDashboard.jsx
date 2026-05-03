@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { vi } from "date-fns/locale";
 import { useRouter } from "next/navigation";
+import ActiveAlertsTab from "../AlertZone/ActiveAlertsTab";
 
 // API Configuration
 const API_BASE_URL = `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"}/api/admin`;
@@ -976,6 +977,12 @@ function AdminDashboard() {
                 </span>
               )}
             </TabButton>
+            <TabButton
+              active={activeTab === "alerts"}
+              onClick={() => setActiveTab("alerts")}
+            >
+              Active Alerts
+            </TabButton>
           </div>
         </div>
       </nav>
@@ -1631,6 +1638,11 @@ function AdminDashboard() {
               </div>
             </div>
           </div>
+        )}
+
+        {/* Active Alerts Tab */}
+        {activeTab === "alerts" && (
+          <ActiveAlertsTab api={api} />
         )}
       </main>
 

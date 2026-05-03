@@ -82,6 +82,12 @@ export default function Header() {
             >
               Scan QR
             </Link>
+            <Link
+              href="/alert-zone"
+              className="text-sm font-semibold text-gray-700 hover:text-bd-green cursor-pointer transition-colors flex items-center gap-1"
+            >
+              <span className="text-xs">🗺️</span> Alert Zone
+            </Link>
           </div>
         )}
 
@@ -180,6 +186,9 @@ export default function Header() {
                 </Link>
                 <Link href="/scan" onClick={() => setMobileMenuOpen(false)} className="block rounded-lg px-3 py-2.5 text-base font-semibold text-gray-900 hover:bg-emerald-50">
                   Scan QR
+                </Link>
+                <Link href="/alert-zone" onClick={() => setMobileMenuOpen(false)} className="block rounded-lg px-3 py-2.5 text-base font-semibold text-gray-900 hover:bg-emerald-50">
+                  🗺️ Alert Zone
                 </Link>
               </div>
               <div className="py-6 space-y-1">

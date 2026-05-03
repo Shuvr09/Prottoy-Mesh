@@ -101,9 +101,17 @@ export const patientSignupHandler = async (req, res, next) => {
 
 export const patientLoginHandler = async (req, res, next) => {
   try {
-    const { nid, password } = req.body;
+    const { identifier, password } = req.body;
 
-    const user = await Patient.findOne({ nid });
+    if (!identifier || !password) {
+      const error = new Error("Identifier and password are required");
+      error.statusCode = 400;
+      return next(error);
+    }
+
+    const user = await Patient.findOne({
+      $or: [{ nid: identifier }, { email: identifier }],
+    });
     if (!user) {
       const error = new Error("Invalid credentials");
       error.statusCode = 404;
