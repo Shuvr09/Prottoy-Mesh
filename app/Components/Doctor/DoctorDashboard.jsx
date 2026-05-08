@@ -1869,11 +1869,17 @@ export default function DoctorDashboard() {
                         <p className="text-2xl font-bold text-red-600 mt-1">{searchResult.bloodGroup || 'Unknown'}</p>
                       </div>
                       
-                      <div className="bg-orange-50 rounded-xl p-4 border border-orange-100">
-                        <span className="text-sm font-semibold text-orange-800 uppercase tracking-wider">Known Allergies</span>
-                        <p className="font-medium text-orange-900 mt-1">
-                          {searchResult.allergies?.length > 0 ? searchResult.allergies.join(", ") : "None reported"}
-                        </p>
+                      <div className="bg-amber-50 rounded-xl p-4 border border-amber-100">
+                        <span className="text-sm font-semibold text-amber-800 uppercase tracking-wider">Major Diseases</span>
+                        {searchResult.diseases?.length > 0 ? (
+                          <div className="flex flex-wrap gap-1 mt-2">
+                            {searchResult.diseases.map((d, i) => (
+                              <span key={i} className="px-2 py-1 bg-amber-100 text-amber-800 text-xs rounded-full font-semibold">{d}</span>
+                            ))}
+                          </div>
+                        ) : (
+                          <p className="font-medium text-amber-900 mt-1">None reported</p>
+                        )}
                       </div>
                     </div>
 

@@ -42,7 +42,7 @@ function Solution() {
       <div className="text-center mb-12" data-aos="fade-up" data-aos-duration="800">
         <h2 className="text-lg font-medium text-bd-green mb-2">— কেন প্রত্যয় মেশ?</h2>
         <h1 className="text-3xl lg:text-4xl font-bold text-gray-900">
-          Why Choose <span className="text-bd-green">Protto</span>{" "}
+          Why Choose <span className="text-bd-green">Prottoy</span>{" "}
           <span className="text-bd-red">Mesh</span>?
         </h1>
         <p className="text-gray-500 mt-3 max-w-2xl mx-auto">

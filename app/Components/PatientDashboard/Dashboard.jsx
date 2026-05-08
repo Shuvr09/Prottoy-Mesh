@@ -1111,7 +1111,7 @@ const Dashboard = () => {
                <div className="grid grid-cols-2 gap-4 text-left max-w-lg mx-auto">
                  <div className="bg-emerald-50 p-3 rounded-lg"><span className="text-xs text-gray-500 block">NID</span><span className="font-semibold text-gray-800">{patient.nid}</span></div>
                  <div className="bg-red-50 p-3 rounded-lg"><span className="text-xs text-gray-500 block">Blood Group</span><span className="font-bold text-bd-red">{patient.bloodGroup}</span></div>
-                 {patient.allergies?.length > 0 && <div className="col-span-2 bg-orange-50 p-3 rounded-lg"><span className="text-xs text-orange-500 block">Allergies</span><span className="font-semibold text-orange-800">{patient.allergies.join(", ")}</span></div>}
+                 {patient.diseases?.length > 0 && <div className="col-span-2 bg-amber-50 p-3 rounded-lg"><span className="text-xs text-amber-600 block mb-1">Medical Conditions</span><div className="flex flex-wrap gap-1">{patient.diseases.map((d, i) => (<span key={i} className="px-2 py-1 bg-amber-100 text-amber-800 text-xs rounded-full font-semibold">{d}</span>))}</div></div>}
                  {patient.criticalMeds?.length > 0 && <div className="col-span-2 bg-blue-50 p-3 rounded-lg"><span className="text-xs text-blue-500 block">Critical Medications</span><span className="font-semibold text-blue-800">{patient.criticalMeds.join(", ")}</span></div>}
                </div>
 

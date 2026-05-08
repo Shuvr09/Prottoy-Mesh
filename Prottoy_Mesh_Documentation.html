@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prottoy Mesh — Project Documentation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    color: #1a1a2e;
+    line-height: 1.7;
+    background: #fff;
+    padding: 40px 60px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  @media print {
+    body { padding: 20px 30px; }
+    .page-break { page-break-before: always; }
+    h2 { page-break-after: avoid; }
+    table, pre { page-break-inside: avoid; }
+  }
+
+  /* Title Page */
+  .title-page {
+    text-align: center;
+    padding: 100px 0 60px;
+    border-bottom: 3px solid #006A4E;
+    margin-bottom: 40px;
+  }
+  .title-page h1 {
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .title-page .green { color: #006A4E; }
+  .title-page .red { color: #F42A41; }
+  .title-page .bn-title {
+    font-size: 20px;
+    color: #006A4E;
+    margin-bottom: 16px;
+  }
+  .title-page .subtitle {
+    font-size: 16px;
+    color: #555;
+    max-width: 600px;
+    margin: 0 auto 30px;
+  }
+  .title-page .meta {
+    font-size: 12px;
+    color: #999;
+  }
+
+  /* Headings */
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #006A4E;
+    margin-top: 40px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e8f5e9;
+  }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #333;
+    margin-top: 24px;
+    margin-bottom: 10px;
+  }
+  h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #006A4E;
+    margin-top: 16px;
+    margin-bottom: 6px;
+  }
+
+  p { margin-bottom: 12px; font-size: 14px; color: #444; }
+  
+  ul, ol {
+    margin-bottom: 12px;
+    padding-left: 24px;
+  }
+  li {
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 4px;
+  }
+  li strong { color: #1a1a2e; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 13px;
+  }
+  th {
+    background: #006A4E;
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+  }
+  td {
+    padding: 9px 14px;
+    border-bottom: 1px solid #e0e0e0;
+    color: #444;
+  }
+  tr:nth-child(even) td { background: #f9fafb; }
+
+  /* Code blocks */
+  pre {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 16px 20px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-x: auto;
+    margin-bottom: 16px;
+    font-family: 'Consolas', 'Monaco', monospace;
+  }
+  code {
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    color: #006A4E;
+  }
+  pre code {
+    background: none;
+    padding: 0;
+    color: #e2e8f0;
+  }
+
+  /* Flow diagram (text-based) */
+  .flow-diagram {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #006A4E;
+    padding: 16px 20px;
+    border-radius: 6px;
+    font-family: 'Consolas', monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+    white-space: pre;
+    color: #334155;
+  }
+
+  /* Info boxes */
+  .info-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-left: 4px solid #006A4E;
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+  .info-box.red {
+    background: #fef2f2;
+    border-color: #fecaca;
+    border-left-color: #F42A41;
+  }
+
+  /* Architecture diagram */
+  .arch-diagram {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 24px;
+    text-align: center;
+    font-family: 'Consolas', monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    white-space: pre;
+    color: #334155;
+  }
+
+  /* Emoji badges */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+  .badge-green { background: #dcfce7; color: #166534; }
+  .badge-red { background: #fee2e2; color: #991b1b; }
+
+  /* Summary list */
+  .summary-list {
+    list-style: none;
+    padding: 0;
+  }
+  .summary-list li {
+    padding: 8px 14px;
+    border-left: 3px solid #006A4E;
+    margin-bottom: 8px;
+    background: #f8fafc;
+    border-radius: 0 6px 6px 0;
+    font-size: 14px;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid #e5e7eb;
+    margin: 30px 0;
+  }
+
+  .footer {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 2px solid #006A4E;
+    margin-top: 40px;
+    font-size: 12px;
+    color: #999;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TITLE PAGE ============ -->
+<div class="title-page">
+  <h1><span class="green">Prottoy</span> <span class="red">Mesh</span></h1>
+  <div class="bn-title">প্রত্যয় মেশ</div>
+  <div class="subtitle">
+    A comprehensive digital healthcare management platform built for Bangladesh — 
+    connecting Patients, Doctors, Pharmacists, and Admins through a secure, 
+    offline-capable system with QR Health Identity.
+  </div>
+  <div class="meta">Project Documentation &bull; May 2026</div>
+</div>
+
+<!-- ============ 1. OVERVIEW ============ -->
+<h2>1. Project Overview</h2>
+<p>
+  <strong>Prottoy Mesh</strong> is a full-stack web-based healthcare platform that digitizes hospital operations. 
+  It connects <strong>Patients</strong>, <strong>Doctors</strong>, <strong>Pharmacists</strong>, and <strong>Admins</strong> 
+  through dedicated dashboards, enabling seamless appointment booking, prescription management, hospital bed allocation, 
+  medicine ordering, and real-time disease outbreak monitoring — all secured with modern authentication and an 
+  offline-capable QR Health Identity system.
+</p>
+
+<!-- ============ 2. PROBLEMS SOLVED ============ -->
+<h2>2. Key Problems Solved</h2>
+<table>
+  <tr><th>Problem</th><th>Prottoy Mesh Solution</th></tr>
+  <tr><td>No portable medical records</td><td>QR Health Identity Card (works offline)</td></tr>
+  <tr><td>Paper-based prescriptions lost easily</td><td>Digital prescriptions stored in the cloud</td></tr>
+  <tr><td>No appointment conflict management</td><td>Smart 30-min conflict detection</td></tr>
+  <tr><td>Lack of disease outbreak visibility</td><td>Real-time Alert Zone Map (district-level)</td></tr>
+  <tr><td>Disconnected healthcare providers</td><td>Unified platform for Doctors, Pharmacists, Admins</td></tr>
+  <tr><td>Data loss when offline</td><td>Offline-first prescription sync for Doctors</td></tr>
+</table>
+
+<!-- ============ 3. USER ROLES ============ -->
+<h2>3. User Roles &amp; Portals</h2>
+
+<h3>🏥 Patient Portal</h3>
+<ul>
+  <li>Sign up with <strong>NID (National ID)</strong>, personal details, blood group, and medical history</li>
+  <li>Receive a unique <strong>QR Health Identity Card</strong> upon registration</li>
+  <li>View personal dashboard with upcoming/past appointments and bed history</li>
+  <li>Search &amp; book doctor appointments</li>
+  <li>Request hospital beds and order medicines</li>
+  <li>Access <strong>AI Health Assistant</strong> (powered by Google Gemini)</li>
+  <li>Update medical profile (allergies, critical medications, emergency phone, past history)</li>
+</ul>
+
+<h3>👨‍⚕️ Doctor Portal</h3>
+<ul>
+  <li>Sign up with credentials (requires admin approval before access)</li>
+  <li>View &amp; manage appointments (scheduled, completed, cancelled)</li>
+  <li>Prescribe medicines with detailed dosage, frequency, and duration</li>
+  <li><strong>Offline prescription support</strong> — saves locally and syncs when back online</li>
+  <li>Scan patient QR codes for instant triage</li>
+  <li>Search patients by NID and view full medical history</li>
+</ul>
+
+<h3>💊 Pharmacist Portal</h3>
+<ul>
+  <li>Dedicated dashboard after admin approval</li>
+  <li>Scan patient QR codes for clinical info</li>
+  <li>View patient details (major diseases, blood group)</li>
+  <li>Manage medicine-related operations</li>
+</ul>
+
+<h3>🛡️ Admin Portal</h3>
+<ul>
+  <li>Approve/reject new Doctor and Pharmacist registrations</li>
+  <li>Manage hospital bed allocations (approve, deny, discharge)</li>
+  <li>Manage medicine inventory (add, update, view stock)</li>
+  <li><strong>Health Alert Zone</strong> — Trigger, resolve, and monitor disease alerts</li>
+  <li>Send notifications to doctors in affected districts</li>
+</ul>
+
+<div class="page-break"></div>
+
+<!-- ============ 4. TECH STACK ============ -->
+<h2>4. Technology Stack</h2>
+<table>
+  <tr><th>Layer</th><th>Technology</th></tr>
+  <tr><td>Frontend Framework</td><td>Next.js 15 (App Router)</td></tr>
+  <tr><td>UI Library</td><td>React 19</td></tr>
+  <tr><td>Styling</td><td>Tailwind CSS 4, DaisyUI 5, Shadcn UI</td></tr>
+  <tr><td>Animations</td><td>Framer Motion, GSAP, AOS</td></tr>
+  <tr><td>Backend Runtime</td><td>Node.js + Express.js</td></tr>
+  <tr><td>Database</td><td>MongoDB (Mongoose ODM)</td></tr>
+  <tr><td>Authentication</td><td>JWT + bcrypt</td></tr>
+  <tr><td>Payment Gateway</td><td>SSLCommerz</td></tr>
+  <tr><td>AI Chatbot</td><td>Google Generative AI (Gemini)</td></tr>
+  <tr><td>QR Code</td><td>react-qr-code (generate), html5-qrcode (scan)</td></tr>
+  <tr><td>Deployment</td><td>Vercel (Frontend) + Render (Backend) + MongoDB Atlas</td></tr>
+</table>
+
+<!-- ============ 5. QR CODE SYSTEM ============ -->
+<h2>5. 🔲 QR Code System — How It Works</h2>
+
+<h3>Step 1: QR Data Generation (Backend — at Patient Signup)</h3>
+<p>When a patient registers, the backend builds a <strong>JSON string</strong> containing critical medical information and stores it in the database:</p>
+<pre><code>const qrData = JSON.stringify({
+  nid: "1234567890",             // National ID
+  name: "Patient Name",          // Full name
+  bloodGroup: "B+",              // Blood group
+  allergies: [],                 // Known allergies
+  criticalMeds: [],              // Critical medications
+  pastHistory: "",               // Past medical history
+  emergencyPhone: "",            // Emergency contact
+  verificationDate: new Date(),  // Last data update timestamp
+});</code></pre>
+
+<h3>Step 2: QR Code Rendering (Frontend — Patient Dashboard)</h3>
+<p>The QR code is displayed using the <code>react-qr-code</code> library with <strong>error correction level "H"</strong> (highest — readable even if 30% is damaged):</p>
+<pre><code>&lt;QRCode value={patient.qrData} size={200} fgColor="#006A4E" level="H" /&gt;</code></pre>
+
+<h3>Step 3: Printable QR Health Card</h3>
+<p>Patients can <strong>print a physical QR Health Card</strong> branded with the Prottoy Mesh identity. A styled popup opens for printing with the QR code, patient name, and platform branding.</p>
+
+<h3>Step 4: QR Scanning (Doctor &amp; Pharmacist Dashboards)</h3>
+<p>Doctors and pharmacists scan QR codes using their device camera via the <code>html5-qrcode</code> library:</p>
+<div class="flow-diagram">Camera → Decode QR → JSON.parse() → Display patient medical info
+
+✅ Uses rear-facing camera (facingMode: "environment")
+✅ Parses embedded JSON: Name, NID, Blood Group, Allergies, Critical Meds
+✅ Works completely OFFLINE — no server call needed</div>
+
+<h3>Step 5: QR Data Auto-Update</h3>
+<p>When a patient updates their profile, the QR data is <strong>automatically regenerated</strong> with updated medical information and a fresh <code>verificationDate</code> timestamp, so any scanner knows how recently the data was verified.</p>
+
+<div class="page-break"></div>
+
+<!-- ============ 6. OFFLINE FEATURE ============ -->
+<h2>6. 📴 Offline Feature — Prescription Sync</h2>
+
+<h3>The Problem</h3>
+<p>Doctors in rural Bangladesh may lose internet connectivity during patient visits. Prescriptions written during offline periods should not be lost.</p>
+
+<h3>The Solution — Offline-First Architecture</h3>
+
+<h4>1. Online/Offline Detection</h4>
+<p>The app listens to browser <code>online</code> and <code>offline</code> events. A visible banner shows connectivity status (🟢 Online / 📴 Offline).</p>
+
+<h4>2. Offline Prescription Save</h4>
+<p>When offline, prescriptions are saved to <strong>localStorage</strong> with timestamp, appointment ID, patient name, and full prescription data.</p>
+
+<h4>3. Optimistic UI Update</h4>
+<p>The appointment status is immediately updated to "completed" in the local UI so the doctor can continue working seamlessly.</p>
+
+<h4>4. Auto-Sync on Reconnect</h4>
+<p>When the browser detects an <code>online</code> event, the app automatically syncs all queued prescriptions to the server. Successful syncs are removed from localStorage; failed ones retry on next reconnect.</p>
+
+<h4>5. Network Error Fallback</h4>
+<p>Even when <code>navigator.onLine</code> reports true, if the API call fails with a network error, the prescription automatically falls back to offline save.</p>
+
+<div class="flow-diagram">Doctor writes prescription → navigator.onLine?
+  ├── YES → Send to server API → Success ✅
+  │                             └── Network error → Save to localStorage 📴
+  └── NO → Save to localStorage 📴
+               └── On reconnect → Auto-sync all queued prescriptions → ✅</div>
+
+<!-- ============ 7. SECURITY ============ -->
+<h2>7. 🔒 Data Security — How Patient Data is Protected</h2>
+
+<h3>Layer 1: Password Hashing (bcrypt)</h3>
+<p>All user passwords are hashed using <strong>bcrypt with 10 salt rounds</strong> before storage. Raw passwords are <strong>never stored</strong>.</p>
+
+<h3>Layer 2: JWT Authentication</h3>
+<p>Every API request is authenticated using <strong>JSON Web Tokens</strong>. Tokens encode user ID + role, are sent as HTTP cookies (with localStorage fallback), and have configurable expiration.</p>
+
+<h3>Layer 3: Role-Based Access Control (RBAC)</h3>
+<table>
+  <tr><th>Middleware</th><th>Protects</th></tr>
+  <tr><td>authPatient</td><td>Patient dashboard, appointments, profile, orders</td></tr>
+  <tr><td>authDoctor</td><td>Doctor dashboard, patient data, prescriptions</td></tr>
+  <tr><td>authPharmacist</td><td>Pharmacist dashboard, medicine management</td></tr>
+  <tr><td>authAdmin</td><td>Admin panel, bed management, user approvals, alerts</td></tr>
+</table>
+<p>Each middleware extracts the JWT, verifies it, looks up the user from the correct database collection, and returns <code>401 Unauthorized</code> if any step fails.</p>
+
+<h3>Layer 4: Protected Fields on Profile Update</h3>
+<p>When patients update their profile, critical identity fields are <strong>explicitly blocked</strong> from modification:</p>
+<div class="info-box">
+  <strong>Protected (immutable):</strong> NID, First Name, Last Name, Blood Group<br>
+  <strong>Updatable:</strong> Phone, email, allergies, critical meds, past history, emergency phone, diseases, address
+</div>
+
+<h3>Layer 5: CORS Policy</h3>
+<p>The backend enforces Cross-Origin Resource Sharing restrictions — only whitelisted origins can access the API. Credentials (cookies) are allowed only from trusted origins.</p>
+
+<h3>Layer 6: Duplicate Prevention</h3>
+<ul>
+  <li><strong>Unique NID constraint</strong> — prevents duplicate patient registrations</li>
+  <li><strong>Unique email constraint</strong> — prevents duplicate accounts</li>
+  <li><strong>30-minute appointment conflict detection</strong> — prevents double-booking</li>
+</ul>
+
+<h3>Layer 7: Account Suspension</h3>
+<p>Admins can suspend patient accounts. Suspended users receive <code>403 Forbidden</code> on login.</p>
+
+<h3>Layer 8: Doctor &amp; Pharmacist Approval Workflow</h3>
+<p>Doctors and pharmacists <strong>cannot access the platform until approved by an admin</strong>. Signup creates a "pending" account that must be reviewed before access is granted.</p>
+
+<div class="page-break"></div>
+
+<!-- ============ 8. ALERT ZONE ============ -->
+<h2>8. 🗺️ Health Alert Zone System</h2>
+<p>A district-level disease outbreak monitoring system with interactive map visualization.</p>
+<ul>
+  <li><strong>Interactive Bangladesh map</strong> showing all 64 districts color-coded by alert level</li>
+  <li><strong>Alert levels:</strong> Normal (🟢), Watch (🟡 ≥30%), Warning (🟠 ≥50%), Critical (🔴 ≥70%)</li>
+  <li><strong>District drill-down:</strong> Click any district to see disease breakdown, trends, and 30-day timeline</li>
+  <li><strong>Outbreak predictions:</strong> Probable outbreaks with growth rates and probability scores</li>
+  <li><strong>Admin controls:</strong> Manually trigger alerts, resolve alerts, send notifications to doctors</li>
+  <li><strong>Automatic doctor notifications:</strong> All approved doctors in affected districts are alerted</li>
+</ul>
+
+<!-- ============ 9. AI ============ -->
+<h2>9. 🤖 AI Health Assistant</h2>
+<ul>
+  <li>Powered by <strong>Google Generative AI (Gemini)</strong></li>
+  <li>Patients can ask health-related questions via a chatbot interface</li>
+  <li>Provides informational guidance (not medical advice)</li>
+  <li>Accessible from the patient dashboard</li>
+</ul>
+
+<!-- ============ 10. PAYMENTS ============ -->
+<h2>10. 💳 Payment Integration</h2>
+<ul>
+  <li><strong>SSLCommerz</strong> payment gateway for secure online payments</li>
+  <li>Used for medicine orders</li>
+  <li>Supports both sandbox (testing) and live (production) modes</li>
+</ul>
+
+<!-- ============ 11. ARCHITECTURE ============ -->
+<h2>11. Deployment Architecture</h2>
+<div class="arch-diagram">┌──────────────────────┐          ┌──────────────────────┐
+│   FRONTEND           │          │   BACKEND            │
+│   Next.js 15         │  ◄───►   │   Express.js         │
+│   Hosted on Vercel   │  API     │   Hosted on Render   │
+│   HTTPS (443)        │  Calls   │   Port 8080          │
+└──────────────────────┘          └─────────┬────────────┘
+                                            │
+                                            ▼
+                                  ┌──────────────────────┐
+                                  │   DATABASE           │
+                                  │   MongoDB Atlas      │
+                                  │   Cloud-hosted       │
+                                  └──────────────────────┘</div>
+
+<!-- ============ 12. SUMMARY ============ -->
+<h2>12. Summary — Key Slide Points</h2>
+<ol class="summary-list">
+  <li>✅ <strong>Full-stack healthcare platform</strong> — Next.js 15 + Express.js + MongoDB</li>
+  <li>✅ <strong>4 user roles</strong> — Patient, Doctor, Pharmacist, Admin with dedicated dashboards</li>
+  <li>✅ <strong>QR Health Identity</strong> — Offline-capable, auto-updating, printable QR card with embedded medical data</li>
+  <li>✅ <strong>Offline-first prescriptions</strong> — Doctors can work without internet; auto-syncs on reconnect</li>
+  <li>✅ <strong>8 layers of data security</strong> — bcrypt, JWT, RBAC, protected fields, CORS, duplicate prevention, account suspension, approval workflow</li>
+  <li>✅ <strong>Health Alert Zone</strong> — Real-time disease outbreak monitoring across 64 districts</li>
+  <li>✅ <strong>AI Health Assistant</strong> — Gemini-powered chatbot for patient health queries</li>
+  <li>✅ <strong>Smart Appointments</strong> — 30-minute conflict detection for quality consultations</li>
+  <li>✅ <strong>SSLCommerz Payments</strong> — Secure online payment integration</li>
+  <li>✅ <strong>Production deployed</strong> — Vercel (frontend) + Render (backend) + MongoDB Atlas</li>
+</ol>
+
+<div class="footer">
+  <strong>Prottoy Mesh</strong> — প্রত্যয় মেশ &bull; Project Documentation &bull; May 2026
+</div>
+
+</body>
+</html>

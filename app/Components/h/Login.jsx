@@ -65,7 +65,7 @@ export default function UnifiedLogin() {
             </svg>
           </div>
           <h1 className="text-2xl font-bold text-gray-900">লগইন করুন</h1>
-          <p className="text-gray-500 text-sm mt-1">Sign in to Protto Mesh</p>
+          <p className="text-gray-500 text-sm mt-1">Sign in to Prottoy Mesh</p>
         </div>
 
         {/* Role Tabs */}

@@ -53,7 +53,7 @@ export const patientSignupHandler = async (req, res, next) => {
       nid,
       name: `${firstName} ${lastName}`,
       bloodGroup,
-      allergies: [],
+      diseases: diseases || [],
       criticalMeds: [],
       pastHistory: "",
       emergencyPhone: "",

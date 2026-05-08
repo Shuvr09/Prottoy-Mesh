@@ -122,7 +122,7 @@ export const updatePatientProfile = async (req, res, next) => {
         nid: updatedPatient.nid,
         name: `${updatedPatient.firstName} ${updatedPatient.lastName}`,
         bloodGroup: updatedPatient.bloodGroup,
-        allergies: updatedPatient.allergies || [],
+        diseases: updatedPatient.diseases || [],
         criticalMeds: updatedPatient.criticalMeds || [],
         pastHistory: updatedPatient.pastHistory || "",
         emergencyPhone: updatedPatient.emergencyPhone || "",

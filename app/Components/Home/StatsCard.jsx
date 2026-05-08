@@ -71,7 +71,7 @@ const StatsCard = () => {
             জাতীয় স্বাস্থ্য পরিসংখ্যান
           </CardTitle>
           <CardDescription className="text-center text-gray-500">
-            Protto Mesh — National Health Statistics
+            Prottoy Mesh — National Health Statistics
           </CardDescription>
         </CardHeader>
         <CardContent>

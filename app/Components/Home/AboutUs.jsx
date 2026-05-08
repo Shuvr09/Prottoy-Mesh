@@ -11,7 +11,7 @@ function AboutUs() {
             <span className="text-bd-red">Bangladesh</span>
           </h1>
           <p className="text-gray-500 leading-relaxed mb-6">
-            Protto Mesh is a centralized healthcare management platform
+            Prottoy Mesh is a centralized healthcare management platform
             designed to bridge the gap between patients and healthcare providers
             across Bangladesh. Our mission is to make quality healthcare
             accessible, transparent, and efficient for every citizen — from
