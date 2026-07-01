@@ -1,4 +1,4 @@
-# CUET Medical Center Management Platform (Prottoy-Mesh)
+# A centralized medical center management system for Bangladesh (Prottoy-Mesh)
 
 ## Academic Projects
 
